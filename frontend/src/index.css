@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* ===== DStatus-Unified Glassmorphism Tokens (1:1 match with status.nicedev.de) ===== */
+    /* ===== Glassmorphism Design Tokens ===== */
     --ds-glass-light-opacity: 0.18;
     --ds-glass-dark-opacity: 0.20;
     --ds-glass-blur: 8px;
@@ -46,7 +46,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* DStatus 柔和低干扰氛围背景（浅色通透天青弥散 / 深色静谧深空夜幕） */
+  /* 柔和低干扰氛围背景（浅色通透天青弥散 / 深色静谧深空夜幕） */
   body {
     background-color: #e8eef7;
     background-image:
@@ -86,7 +86,7 @@
   }
 }
 
-/* ===== DStatus 统一玻璃组件类（一致应用完整 backdrop-filter） ===== */
+/* ===== 统一毛玻璃组件类（一致应用完整 backdrop-filter） ===== */
 .ds-nav-bg {
   background-color: var(--ds-glass-bg);
   -webkit-backdrop-filter: var(--ds-backdrop);

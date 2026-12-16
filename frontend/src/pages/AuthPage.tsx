@@ -90,7 +90,7 @@ export function AuthPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* DStatus 同款顶部毛玻璃栏 */}
+      {/* 顶部毛玻璃栏 */}
       <header
         className="ds-nav-bg sticky top-0 z-20"
         style={{
@@ -145,7 +145,7 @@ export function AuthPage() {
             <p className="text-sm text-slate-600 dark:text-slate-300">{publicSettings.site_subtitle}</p>
           </div>
 
-          {/* DStatus 通透毛玻璃卡片 */}
+          {/* 通透毛玻璃卡片 */}
           <div className="ds-card rounded-2xl p-6">
             {registered ? (
               <div className="space-y-4 animate-fade-in">
@@ -346,7 +346,7 @@ export function AuthPage() {
       </div>
 
       <footer className="ds-footer px-4 py-2 text-center text-[11px] text-slate-600 dark:text-slate-400">
-        {publicSettings.site_title} · Unified DStatus Glass Console
+        {publicSettings.site_title} · 自托管临时邮箱平台
       </footer>
     </div>
   );

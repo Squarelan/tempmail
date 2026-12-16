@@ -530,7 +530,7 @@ export function WorkspacePage() {
           </div>
         </section>
 
-        {/* 第 3 栏：邮件阅读器（DStatus 玻璃外框 + 高可读正文纸面） */}
+        {/* 第 3 栏：邮件阅读器（毛玻璃外框 + 高可读正文纸面） */}
         <section
           className={`${
             mobilePane === 'reader' ? 'flex' : 'hidden md:flex'

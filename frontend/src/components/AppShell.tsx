@@ -91,7 +91,7 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
-      {/* ===== DStatus 统一顶部 3.5rem 毛玻璃导航栏（含 iOS Safe Area） ===== */}
+      {/* ===== 顶部 3.5rem 毛玻璃导航栏（含 iOS Safe Area） ===== */}
       <header
         className="ds-nav-bg sticky top-0 z-30 shrink-0"
         style={{
@@ -305,11 +305,11 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
       {/* 主内容区域 */}
       <main className="flex-1 min-h-0 overflow-hidden">{children}</main>
 
-      {/* DStatus 统一轻量毛玻璃底栏 */}
+      {/* 轻量毛玻璃底栏 */}
       <footer className="ds-footer shrink-0 px-4 py-1.5 text-[11px] text-slate-600 dark:text-slate-400">
         <div className="max-w-[1680px] mx-auto flex items-center justify-between gap-2">
           <span className="truncate font-medium">
-            {publicSettings.site_title} · DStatus Glass Console
+            {publicSettings.site_title}
           </span>
           <span className="hidden sm:inline opacity-80">
             LMTP + SSE 实时收信 · 零信任邮件沙箱
