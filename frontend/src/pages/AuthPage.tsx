@@ -18,6 +18,7 @@ import { downloadTextFile } from '../lib/utils';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { CopyButton } from '../components/ui/CopyButton';
+import { BrandLogo } from '../components/BrandLogo';
 import type { ThemeMode } from '../types/api';
 
 export function AuthPage() {
@@ -100,17 +101,12 @@ export function AuthPage() {
       >
         <div className="h-14 max-w-6xl mx-auto px-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            {publicSettings.site_logo_url ? (
-              <img
-                src={publicSettings.site_logo_url}
-                alt={publicSettings.site_title}
-                className="h-8 w-8 rounded-xl object-cover shadow-sm border border-white/40 dark:border-white/15"
-              />
-            ) : (
-              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white font-bold text-xs flex items-center justify-center shadow-sm">
-                {publicSettings.site_logo.slice(0, 2)}
-              </div>
-            )}
+            <BrandLogo
+              logoUrl={publicSettings.site_logo_url}
+              logoText={publicSettings.site_logo}
+              title={publicSettings.site_title}
+              size="sm"
+            />
             <span className="font-bold text-sm text-slate-900 dark:text-white">{publicSettings.site_title}</span>
           </div>
 
@@ -128,17 +124,13 @@ export function AuthPage() {
       <div className="flex-1 flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-md space-y-5">
           <div className="text-center space-y-2">
-            {publicSettings.site_logo_url ? (
-              <img
-                src={publicSettings.site_logo_url}
-                alt={publicSettings.site_title}
-                className="mx-auto h-13 w-13 rounded-2xl object-cover shadow-lg border border-white/50 dark:border-white/15"
-              />
-            ) : (
-              <div className="mx-auto h-13 w-13 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white font-bold text-lg flex items-center justify-center shadow-lg shadow-indigo-500/25">
-                {publicSettings.site_logo.slice(0, 2)}
-              </div>
-            )}
+            <BrandLogo
+              logoUrl={publicSettings.site_logo_url}
+              logoText={publicSettings.site_logo}
+              title={publicSettings.site_title}
+              size="lg"
+              className="mx-auto"
+            />
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               {publicSettings.site_title}
             </h1>

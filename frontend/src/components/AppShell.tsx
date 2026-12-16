@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from './BrandLogo';
 import type { NavPage, ThemeMode } from '../types/api';
 
 interface AppShellProps {
@@ -106,17 +107,12 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
             onClick={() => go('workspace')}
             className="flex items-center gap-2.5 min-w-0 shrink-0 cursor-pointer group"
           >
-            {publicSettings.site_logo_url ? (
-              <img
-                src={publicSettings.site_logo_url}
-                alt={publicSettings.site_title}
-                className="h-8 w-8 rounded-xl object-cover shadow-sm border border-white/40 dark:border-white/15 shrink-0"
-              />
-            ) : (
-              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white font-bold text-xs flex items-center justify-center shadow-sm shadow-indigo-500/25 shrink-0">
-                {publicSettings.site_logo.slice(0, 2)}
-              </div>
-            )}
+            <BrandLogo
+              logoUrl={publicSettings.site_logo_url}
+              logoText={publicSettings.site_logo}
+              title={publicSettings.site_title}
+              size="sm"
+            />
             <div className="text-left min-w-0">
               <div className="font-bold text-sm tracking-tight text-slate-900 dark:text-white leading-tight truncate">
                 {publicSettings.site_title}
