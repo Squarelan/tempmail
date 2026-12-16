@@ -5,7 +5,7 @@ FROM golang:1.23-alpine AS lmtpd-builder
 
 WORKDIR /build
 COPY postfix/go.mod postfix/go.sum* ./
-RUN go mod tidy && go mod download
+RUN go mod download
 COPY postfix/mail-receiver-lmtpd.go ./
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /build/mail-receiver-lmtpd .
 
