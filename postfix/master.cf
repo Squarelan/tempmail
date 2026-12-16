@@ -28,7 +28,3 @@ lmtp      unix  -       -       n       -       -       lmtp
 anvil     unix  -       -       n       -       1       anvil
 scache    unix  -       -       n       -       1       scache
 postlog   unix-dgram n  -       n       -       1       postlogd
-
-# Pipe to Go mail receiver
-mailreceiver unix -       n       n       -       50      pipe
-  flags=DRhu user=nobody argv=/usr/local/bin/mail-receiver ${recipient}

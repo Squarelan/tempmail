@@ -2,37 +2,14 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TempMail — 临时邮箱平台</title>
-  <meta name="description" content="高并发临时邮箱服务，支持多域名、API 接入、团队隔离" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TempMail — 现代临时邮箱工作台</title>
+  <meta name="description" content="安全隔离、高并发的自托管临时邮箱平台" />
   <meta name="color-scheme" content="light dark" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <script>
-    (() => {
-      try {
-        const mode = localStorage.getItem('tm_theme') || 'system';
-        const siteTitle = localStorage.getItem('tm_site_title') || 'TempMail';
-        const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const effective = mode === 'dark' ? 'dark' : mode === 'light' ? 'light' : (systemDark ? 'dark' : 'light');
-        document.title = `${siteTitle} — 临时邮箱平台`;
-        document.documentElement.dataset.theme = effective;
-        document.documentElement.style.colorScheme = effective;
-      } catch (_) {}
-    })();
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css?v=9" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M7 11.5L16 17.5L25 11.5M8 10H24C25.1 10 26 10.9 26 12V20C26 21.1 25.1 22 24 22H8C6.9 22 6 21.1 6 20V12C6 10.9 6.9 10 8 10Z' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
 </head>
 <body>
-
-<!-- ─── 应用根节点 ─────────────────────────────────── -->
-<div id="app"></div>
-
-<!-- ─── Toast 容器 ────────────────────────────────── -->
-<div id="toast-container" aria-live="polite"></div>
-
-<script src="/js/app.js?v=9"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

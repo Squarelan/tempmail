@@ -1,19 +1,23 @@
 # ============================================================
-# Postfix 主配置 - 仅收件模式 (catch-all)
+# Postfix 主配置 - 仅收件模式 (Unix LMTP + 机会性 STARTTLS)
 # ============================================================
 smtpd_banner = $myhostname ESMTP
 biff = no
 append_dot_mydomain = no
+compatibility_level = 3.6
 
-# TLS (基础)
-smtpd_use_tls = no
+# 机会性 STARTTLS
+smtpd_tls_security_level = may
+smtpd_tls_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
+smtpd_tls_loglevel = 0
+smtpd_tls_received_header = yes
 
 # 基本设置
 myhostname = mail.example.com
 mydomain = example.com
 myorigin = $mydomain
 inet_interfaces = all
-inet_protocols = ipv4
+inet_protocols = all
 
 # 只收件，不中继
 mydestination =
@@ -21,23 +25,22 @@ relay_domains =
 local_transport = error:local delivery disabled
 local_recipient_maps =
 
-# 虚拟域名 catch-all
+# 虚拟域名通过常驻 Go LMTP 守护进程无损投递
 virtual_mailbox_domains = regexp:/etc/postfix/virtual_domains
-virtual_transport = mailreceiver:
+virtual_transport = lmtp:unix:private/mailreceiver
 
-# 限制
 smtpd_recipient_restrictions =
     permit_mynetworks,
     reject_unauth_destination
 
-# 性能优化
+# 高并发性能调优
 smtpd_client_connection_count_limit = 50
 smtpd_client_connection_rate_limit = 100
 default_process_limit = 100
 maximal_queue_lifetime = 1d
 bounce_queue_lifetime = 1d
-message_size_limit = 10240000
+message_size_limit = 12582912
 
-# 并发
 smtp_destination_concurrency_limit = 20
 default_destination_concurrency_limit = 50
+lmtp_destination_concurrency_limit = 50

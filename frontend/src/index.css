@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant dark (.dark &);
+
+@layer base {
+  :root {
+    /* ===== DStatus-Unified Glassmorphism Tokens (1:1 match with status.nicedev.de) ===== */
+    --ds-glass-light-opacity: 0.18;
+    --ds-glass-dark-opacity: 0.20;
+    --ds-glass-blur: 8px;
+    --ds-glass-saturation: 100%;
+    --ds-glass-contrast: 100%;
+    --ds-glass-brightness: 100%;
+    --ds-backdrop: blur(var(--ds-glass-blur)) saturate(var(--ds-glass-saturation)) contrast(var(--ds-glass-contrast)) brightness(var(--ds-glass-brightness));
+
+    --ds-nav-height: 3.5rem;
+    --ds-glass-bg: rgba(255, 255, 255, var(--ds-glass-light-opacity));
+    --ds-glass-bg-strong: rgba(255, 255, 255, 0.52);
+    --ds-glass-menu-bg: rgba(255, 255, 255, 0.72);
+    --ds-glass-border: rgba(255, 255, 255, 0.52);
+    --ds-glass-border-subtle: rgba(15, 23, 42, 0.08);
+    --ds-glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    --ds-text-primary: #0f172a;
+    --ds-text-secondary: #334155;
+    --ds-text-muted: #64748b;
+  }
+
+  .dark {
+    --ds-glass-bg: rgba(15, 23, 42, var(--ds-glass-dark-opacity));
+    --ds-glass-bg-strong: rgba(15, 23, 42, 0.56);
+    --ds-glass-menu-bg: rgba(15, 23, 42, 0.78);
+    --ds-glass-border: rgba(255, 255, 255, 0.12);
+    --ds-glass-border-subtle: rgba(255, 255, 255, 0.08);
+    --ds-glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.36);
+    --ds-text-primary: #f1f5f9;
+    --ds-text-secondary: #cbd5e1;
+    --ds-text-muted: #94a3b8;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    color: var(--ds-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* DStatus 柔和低干扰氛围背景（浅色通透天青弥散 / 深色静谧深空夜幕） */
+  body {
+    background-color: #e8eef7;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 15% 10%, rgba(99, 102, 241, 0.24) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 55% at 88% 18%, rgba(56, 189, 248, 0.26) 0%, transparent 55%),
+      radial-gradient(ellipse 65% 55% at 75% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 12% 85%, rgba(168, 85, 247, 0.16) 0%, transparent 55%),
+      linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f1f5f9 100%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-color: #070b14;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 15% 10%, rgba(79, 70, 229, 0.28) 0%, transparent 58%),
+      radial-gradient(ellipse 70% 55% at 85% 15%, rgba(14, 165, 233, 0.22) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 78% 88%, rgba(16, 185, 129, 0.15) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 50% at 10% 85%, rgba(139, 92, 246, 0.18) 0%, transparent 55%),
+      linear-gradient(145deg, #060a13 0%, #0b1222 50%, #090e1a 100%);
+    background-attachment: fixed;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* 移动端防 iOS Safari 聚焦输入框自动放大（>=16px / 38-40px） */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+      min-height: 38px;
+    }
+  }
+}
+
+/* ===== DStatus 统一玻璃组件类（一致应用完整 backdrop-filter） ===== */
+.ds-nav-bg {
+  background-color: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-backdrop);
+  backdrop-filter: var(--ds-backdrop);
+  border-bottom: 1px solid var(--ds-glass-border);
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05);
+}
+
+.dark .ds-nav-bg {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.28);
+}
+
+.ds-menu {
+  background-color: var(--ds-glass-menu-bg);
+  -webkit-backdrop-filter: var(--ds-backdrop);
+  backdrop-filter: var(--ds-backdrop);
+  border: 1px solid var(--ds-glass-border);
+  box-shadow: var(--ds-glass-shadow);
+}
+
+.ds-footer {
+  background-color: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-backdrop);
+  backdrop-filter: var(--ds-backdrop);
+  border-top: 1px solid var(--ds-glass-border);
+}
+
+.ds-glass {
+  background-color: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-backdrop);
+  backdrop-filter: var(--ds-backdrop);
+  border: 1px solid var(--ds-glass-border);
+  box-shadow: var(--ds-glass-shadow);
+}
+
+.ds-card {
+  background-color: var(--ds-glass-bg-strong);
+  -webkit-backdrop-filter: var(--ds-backdrop);
+  backdrop-filter: var(--ds-backdrop);
+  border: 1px solid var(--ds-glass-border);
+  box-shadow: var(--ds-glass-shadow);
+}
+
+.ds-input {
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: var(--ds-text-primary);
+}
+
+.dark .ds-input {
+  background-color: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ds-text-primary);
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.7);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+/* 细腻滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.62);
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSlide 0.18s ease-out;
+}
