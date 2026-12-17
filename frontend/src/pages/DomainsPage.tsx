@@ -32,7 +32,7 @@ export function DomainsPage() {
   const spfRecord = `v=spf1 ip4:${publicSettings.smtp_server_ip || '<服务器公网IP>'} ~all`;
 
   return (
-    <div className="h-full overflow-y-auto p-5 sm:p-6">
+    <div className="h-full overflow-y-auto px-5 sm:px-6 pt-[4.5rem] md:pt-20 pb-12">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* 页头 */}
         <div className="flex flex-wrap items-center justify-between gap-3">

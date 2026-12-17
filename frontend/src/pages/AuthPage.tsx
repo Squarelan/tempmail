@@ -83,12 +83,13 @@ export function AuthPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* 顶部毛玻璃栏 */}
+      {/* 顶部毛玻璃栏（.ds-nav-bg 独立底层，确保 .ds-menu 模糊不被阻断） */}
       <header
-        className="ds-nav-bg sticky top-0 z-20"
+        className="ds-nav"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
-        <div className="h-14 md:h-16 max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        <div className="ds-nav-bg" aria-hidden="true" />
+        <div className="relative z-10 h-14 md:h-16 max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <BrandLogo
               logoUrl={publicSettings.site_logo_url}
@@ -103,7 +104,7 @@ export function AuthPage() {
         </div>
       </header>
 
-      <div className="flex-1 flex flex-col items-center justify-center p-4">
+      <div className="flex-1 flex flex-col items-center justify-center p-4 pt-20 md:pt-24">
         <div className="w-full max-w-md space-y-5">
           <div className="text-center space-y-2">
             <BrandLogo

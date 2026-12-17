@@ -75,7 +75,7 @@ export function AdminCatchallPage() {
   const emails = emailsQuery.data?.data ?? [];
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-full flex flex-col pt-14 md:pt-16 pb-0 sm:pb-7">
       <div className="px-4 sm:px-5 py-3 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
         <div>
           <h1 className="text-base font-semibold text-slate-900 dark:text-white">Catch-all 收件中心</h1>

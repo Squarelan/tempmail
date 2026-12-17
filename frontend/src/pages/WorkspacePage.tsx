@@ -194,7 +194,7 @@ export function WorkspacePage() {
   };
 
   return (
-    <div className="h-full max-w-[1680px] mx-auto w-full p-2.5 sm:p-4 flex flex-col gap-3 overflow-hidden">
+    <div className="h-full max-w-[1680px] mx-auto w-full px-2.5 sm:px-4 pt-[4.25rem] md:pt-[4.75rem] pb-2.5 sm:pb-9 flex flex-col gap-3 overflow-hidden">
       {/* 顶部紧凑玻璃 KPI + 快捷操作条 */}
       <div className="ds-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
         <div className="flex items-center gap-3 flex-wrap">

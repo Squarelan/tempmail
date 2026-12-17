@@ -156,7 +156,7 @@ export function AdminDomainsPage() {
   };
 
   return (
-    <div className="h-full overflow-y-auto p-5 sm:p-6">
+    <div className="h-full overflow-y-auto px-5 sm:px-6 pt-[4.5rem] md:pt-20 pb-12">
       <div className="max-w-6xl mx-auto space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

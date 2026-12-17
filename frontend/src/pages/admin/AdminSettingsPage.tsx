@@ -79,7 +79,7 @@ export function AdminSettingsPage() {
     .filter(Boolean).length;
 
   return (
-    <div className="h-full overflow-y-auto p-5 sm:p-6">
+    <div className="h-full overflow-y-auto px-5 sm:px-6 pt-[4.5rem] md:pt-20 pb-12">
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-white">系统设置</h1>

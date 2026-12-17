@@ -93,13 +93,14 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
   };
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
-      {/* ===== 1:1 顶部导航栏（桌面 4rem / 移动 3.5rem + safe-area） ===== */}
+    <div className="relative h-screen w-full overflow-hidden">
+      {/* ===== 1:1 固定悬浮毛玻璃顶栏（.ds-nav-bg 独立兄弟层，绝不阻断 .ds-menu 的 backdrop-filter） ===== */}
       <header
-        className="ds-nav-bg sticky top-0 z-30 shrink-0"
+        className="ds-nav"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
-        <div className="h-14 md:h-16 max-w-[1680px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3">
+        <div className="ds-nav-bg" aria-hidden="true" />
+        <div className="relative z-10 h-14 md:h-16 max-w-[1680px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3">
           {/* 左侧：品牌标识 */}
           <button
             type="button"
@@ -251,10 +252,10 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
         </div>
       </header>
 
-      {/* 可选全局公告条 */}
+      {/* 可选全局公告条（悬浮于顶栏正下方） */}
       {publicSettings.announcement && (
         <div
-          className="border-b px-4 py-1.5 shrink-0"
+          className="fixed left-0 right-0 z-30 border-b px-4 py-1.5 top-14 md:top-16"
           style={{
             backgroundColor: 'var(--accent-light-color)',
             borderColor: 'var(--divider-color)',
@@ -270,11 +271,11 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
         </div>
       )}
 
-      {/* 主内容区域 */}
-      <main className="flex-1 min-h-0 overflow-hidden">{children}</main>
+      {/* 主内容区域占满整屏，滚动时卡片直接从固定顶栏与底栏下方滑过产生真毛玻璃透视 */}
+      <main className="h-full w-full overflow-hidden">{children}</main>
 
-      {/* 1:1 极简底栏 */}
-      <footer className="ds-footer shrink-0 px-4 py-1.5 text-[11px] hidden sm:flex items-center justify-between">
+      {/* 1:1 固定悬浮毛玻璃底栏 */}
+      <footer className="ds-footer fixed bottom-0 left-0 right-0 z-30 px-4 py-1.5 text-[11px] hidden sm:flex items-center justify-between">
         <span>{publicSettings.site_title} · 临时邮箱平台</span>
         <span className="font-mono">
           {publicSettings.smtp_hostname ? `MX · ${publicSettings.smtp_hostname}` : 'SMTP 仅收信隔离架构'}
