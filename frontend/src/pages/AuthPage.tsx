@@ -186,7 +186,7 @@ export function AuthPage() {
                   type="button"
                   disabled={!savedChecked || submitting}
                   onClick={enterAfterRegister}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-45 cursor-pointer transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold ds-btn-primary disabled:opacity-45 cursor-pointer"
                 >
                   <span>进入邮箱工作台</span>
                   <ArrowRight className="h-4 w-4" />
@@ -195,13 +195,13 @@ export function AuthPage() {
             ) : (
               <>
                 {publicSettings.registration_open && (
-                  <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-900/5 dark:bg-white/5 mb-5 text-xs font-medium">
+                  <div className="grid grid-cols-2 gap-1 p-1 rounded-xl ds-pill-track mb-5 text-xs font-medium">
                     <button
                       type="button"
                       onClick={() => setMode('login')}
                       className={`py-2 rounded-lg transition-all cursor-pointer ${
                         mode === 'login'
-                          ? 'bg-white/85 dark:bg-slate-800/90 text-slate-900 dark:text-white shadow-xs'
+                          ? 'ds-pill-active text-slate-900 dark:text-white'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -212,7 +212,7 @@ export function AuthPage() {
                       onClick={() => setMode('register')}
                       className={`py-2 rounded-lg transition-all cursor-pointer ${
                         mode === 'register'
-                          ? 'bg-white/85 dark:bg-slate-800/90 text-slate-900 dark:text-white shadow-xs'
+                          ? 'ds-pill-active text-slate-900 dark:text-white'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -251,7 +251,7 @@ export function AuthPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 shadow-md shadow-indigo-600/25 cursor-pointer transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold ds-btn-primary disabled:opacity-50 cursor-pointer"
                     >
                       <Lock className="h-4 w-4" />
                       <span>{submitting ? '验证中...' : '登录工作台'}</span>
@@ -319,7 +319,7 @@ export function AuthPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 shadow-md shadow-indigo-600/25 cursor-pointer transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold ds-btn-primary disabled:opacity-50 cursor-pointer"
                     >
                       <UserPlus className="h-4 w-4" />
                       <span>{submitting ? '注册中...' : '创建账号并生成密钥'}</span>

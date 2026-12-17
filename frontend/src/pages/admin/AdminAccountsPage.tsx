@@ -87,7 +87,7 @@ export function AdminAccountsPage() {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold ds-btn-primary cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>创建账户</span>
@@ -106,11 +106,11 @@ export function AdminAccountsPage() {
                 setPage(1);
               }}
               placeholder="按用户名搜索..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl text-sm ds-card focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full pl-9 pr-3 py-2 rounded-xl text-sm ds-input"
             />
           </div>
 
-          <div className="inline-flex rounded-xl ds-card p-1 text-xs">
+          <div className="inline-flex rounded-xl ds-pill-track p-1 text-xs">
             {[
               { id: 'all', label: '全部' },
               { id: 'admin', label: '管理员' },
@@ -124,10 +124,10 @@ export function AdminAccountsPage() {
                   setRole(r.id);
                   setPage(1);
                 }}
-                className={`px-3 py-1 rounded-lg font-medium cursor-pointer transition-colors ${
+                className={`px-3 py-1 rounded-lg font-medium cursor-pointer transition-all ${
                   role === r.id
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'ds-pill-active text-indigo-600 dark:text-indigo-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {r.label}
@@ -139,7 +139,7 @@ export function AdminAccountsPage() {
         {/* 表格 */}
         <div className="rounded-2xl ds-card overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
+            <thead className="ds-table-head text-slate-600 dark:text-slate-300">
               <tr>
                 <th className="px-4 py-3 font-semibold">用户名</th>
                 <th className="px-4 py-3 font-semibold">API Key（脱敏）</th>
@@ -149,7 +149,7 @@ export function AdminAccountsPage() {
                 <th className="px-4 py-3 font-semibold text-right">操作</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-900/[0.06] dark:divide-white/[0.07]">
               {listQuery.isLoading ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
@@ -164,7 +164,7 @@ export function AdminAccountsPage() {
                 </tr>
               ) : (
                 accounts.map((acc) => (
-                  <tr key={acc.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                  <tr key={acc.id} className="hover:bg-white/35 dark:hover:bg-white/[0.05] transition-colors">
                     <td className="px-4 py-3">
                       <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                         <span>{acc.username}</span>

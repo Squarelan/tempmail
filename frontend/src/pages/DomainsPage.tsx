@@ -45,7 +45,7 @@ export function DomainsPage() {
           <button
             type="button"
             onClick={() => setSubmitOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold ds-btn-primary cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>提交域名自动验证</span>
@@ -59,18 +59,18 @@ export function DomainsPage() {
             <span>DNS 快速配置参数</span>
           </div>
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="p-3 rounded-xl ds-subcard flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[11px] text-slate-400">MX 指向主机（优先级 10）</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">MX 指向主机（优先级 10）</div>
                 <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 truncate mt-0.5">
                   {mxTarget}
                 </div>
               </div>
               {publicSettings.smtp_hostname && <CopyButton text={publicSettings.smtp_hostname} size="xs" />}
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="p-3 rounded-xl ds-subcard flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[11px] text-slate-400">TXT (SPF 记录，可选)</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">TXT (SPF 记录，可选)</div>
                 <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 truncate mt-0.5">
                   {spfRecord}
                 </div>
@@ -88,7 +88,7 @@ export function DomainsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="搜索域名..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl text-sm ds-card focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            className="w-full pl-9 pr-3 py-2 rounded-xl text-sm ds-input"
           />
         </div>
 
@@ -131,7 +131,7 @@ export function DomainsPage() {
               {activeExact.map((d) => (
                 <div
                   key={d.id}
-                  className="p-4 rounded-2xl ds-card flex items-start justify-between gap-2"
+                  className="p-4 rounded-2xl ds-card-interactive flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -167,7 +167,7 @@ export function DomainsPage() {
                 return (
                   <div
                     key={d.id}
-                    className="p-4 rounded-2xl ds-card space-y-1.5"
+                    className="p-4 rounded-2xl ds-card-interactive space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">

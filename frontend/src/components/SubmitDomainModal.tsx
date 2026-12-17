@@ -96,7 +96,7 @@ export function SubmitDomainModal({ open, onClose, onSuccess }: SubmitDomainModa
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 ds-btn-glass cursor-pointer"
             >
               取消
             </button>
@@ -124,11 +124,11 @@ export function SubmitDomainModal({ open, onClose, onSuccess }: SubmitDomainModa
               value={domainInput}
               onChange={(e) => setDomainInput(e.target.value)}
               placeholder="例如 example.com 或 *.example.com"
-              className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono ds-input"
               autoFocus
             />
           </div>
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+          <div className="p-3.5 rounded-xl ds-subcard text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
             <p>• 若 MX 已生效，提交后将立即激活进入域名池。</p>
             <p>• 若尚未配置 DNS，将自动进入待验证队列并展示所需记录，后台每 30 秒自动探测。</p>
             <p>• 通配规则 <code>*.example.com</code> 接收任意子域邮件，不含根域本身。</p>
@@ -160,7 +160,7 @@ export function SubmitDomainModal({ open, onClose, onSuccess }: SubmitDomainModa
           {dnsRecords.length > 0 && (
             <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400">
+                <thead className="ds-table-head text-slate-600 dark:text-slate-300">
                   <tr>
                     <th className="px-3 py-2.5 font-semibold">类型</th>
                     <th className="px-3 py-2.5 font-semibold">主机记录</th>

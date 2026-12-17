@@ -70,8 +70,8 @@ export function EmailViewer({
   if (!email) {
     return (
       <div className="h-full flex flex-col items-center justify-center px-6 text-center text-slate-400 dark:text-slate-500">
-        <div className="h-14 w-14 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center mb-3">
-          <MailOpen className="h-6 w-6 text-slate-400" />
+        <div className="h-14 w-14 rounded-2xl ds-subcard flex items-center justify-center mb-3">
+          <MailOpen className="h-6 w-6 text-indigo-500/80 dark:text-indigo-400/80" />
         </div>
         <p className="text-sm font-medium text-slate-600 dark:text-slate-300">选择一封邮件开始阅读</p>
         <p className="mt-1 text-xs">系统会自动识别验证码，并在严格无同源沙箱中安全渲染 HTML 正文</p>
@@ -94,15 +94,15 @@ export function EmailViewer({
               <ArrowLeft className="h-4 w-4" />
             </button>
           )}
-          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-xs">
+          <div className="inline-flex rounded-xl ds-pill-track p-0.5 text-xs">
             {hasHtml && (
               <button
                 type="button"
                 onClick={() => setTab('html')}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                   effectiveTab === 'html'
-                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'ds-pill-active text-slate-900 dark:text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Eye className="h-3.5 w-3.5" />
@@ -112,10 +112,10 @@ export function EmailViewer({
             <button
               type="button"
               onClick={() => setTab('text')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                 effectiveTab === 'text'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'ds-pill-active text-slate-900 dark:text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -124,10 +124,10 @@ export function EmailViewer({
             <button
               type="button"
               onClick={() => setTab('raw')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                 effectiveTab === 'raw'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'ds-pill-active text-slate-900 dark:text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Code2 className="h-3.5 w-3.5" />

@@ -195,7 +195,7 @@ export function AdminDomainsPage() {
             <button
               type="button"
               onClick={() => setAddOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold ds-btn-primary cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>添加域名</span>
@@ -213,11 +213,11 @@ export function AdminDomainsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="搜索域名关键字..."
-                className="pl-8 pr-3 py-1.5 w-52 rounded-xl text-xs bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="pl-8 pr-3 py-1.5 w-52 rounded-xl text-xs ds-input"
               />
             </div>
 
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-xs">
+            <div className="inline-flex items-center p-0.5 rounded-xl ds-pill-track text-xs">
               {(
                 [
                   { id: 'all', label: `全部 (${counts.total})` },
@@ -229,9 +229,9 @@ export function AdminDomainsPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setVisFilter(tab.id)}
-                  className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                     visFilter === tab.id
-                      ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                      ? 'ds-pill-active text-indigo-600 dark:text-indigo-300'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -277,7 +277,7 @@ export function AdminDomainsPage() {
 
         <div className="rounded-2xl ds-card overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-800">
+            <thead className="ds-table-head text-slate-600 dark:text-slate-300">
               <tr>
                 <th className="pl-4 pr-2 py-3 w-8">
                   <input
@@ -296,7 +296,7 @@ export function AdminDomainsPage() {
                 <th className="px-4 py-3 font-semibold text-right">操作</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-900/[0.06] dark:divide-white/[0.07]">
               {filteredDomains.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
@@ -311,8 +311,8 @@ export function AdminDomainsPage() {
                   return (
                     <tr
                       key={d.id}
-                      className={`hover:bg-slate-50/70 dark:hover:bg-slate-800/40 ${
-                        checked ? 'bg-indigo-50/40 dark:bg-indigo-950/20' : ''
+                      className={`hover:bg-white/35 dark:hover:bg-white/[0.05] transition-colors ${
+                        checked ? 'bg-indigo-500/10 dark:bg-indigo-500/15' : ''
                       }`}
                     >
                       <td className="pl-4 pr-2 py-3">
@@ -453,7 +453,7 @@ export function AdminDomainsPage() {
               value={domainInput}
               onChange={(e) => setDomainInput(e.target.value)}
               placeholder="例如 example.com 或 *.example.com"
-              className="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="w-full px-3.5 py-2 rounded-xl text-sm font-mono ds-input"
               autoFocus
             />
           </div>

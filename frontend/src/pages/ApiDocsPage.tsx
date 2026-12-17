@@ -114,14 +114,14 @@ defer resp.Body.Close()`,
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 font-mono text-xs break-all text-slate-800 dark:text-slate-200">
+          <div className="p-3 rounded-xl ds-subcard font-mono text-xs break-all text-slate-800 dark:text-slate-200">
             {revealKey ? apiKey : maskApiKey(apiKey)}
           </div>
         </div>
 
         {/* 代码示例 */}
         <div className="rounded-2xl ds-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-900/[0.07] dark:border-white/[0.08]">
             <div className="flex items-center gap-1.5">
               <Terminal className="h-4 w-4 text-indigo-500 mr-1" />
               {(['curl', 'javascript', 'python', 'go'] as const).map((t) => (
@@ -129,10 +129,10 @@ defer resp.Body.Close()`,
                   key={t}
                   type="button"
                   onClick={() => setLang(t)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium uppercase cursor-pointer transition-colors ${
+                  className={`px-3 py-1 rounded-lg text-xs font-medium uppercase cursor-pointer transition-all ${
                     lang === t
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'ds-btn-primary'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-white/45 dark:hover:bg-white/10'
                   }`}
                 >
                   {t}
@@ -154,14 +154,14 @@ defer resp.Body.Close()`,
             </div>
           </div>
 
-          <pre className="p-4 text-xs leading-relaxed font-mono overflow-x-auto bg-slate-950 text-slate-100">
+          <pre className="p-4 text-xs leading-relaxed font-mono overflow-x-auto bg-slate-950/85 backdrop-blur-md text-slate-100">
             {snippets[lang]}
           </pre>
         </div>
 
         {/* 端点速查 */}
         <div className="rounded-2xl ds-card overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-white">
+          <div className="px-4 py-3 border-b border-slate-900/[0.07] dark:border-white/[0.08] text-sm font-semibold text-slate-900 dark:text-white">
             常用接口速查
           </div>
           <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">

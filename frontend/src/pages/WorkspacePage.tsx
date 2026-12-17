@@ -203,13 +203,13 @@ export function WorkspacePage() {
             <h1 className="text-sm font-bold text-slate-900 dark:text-white">邮箱工作台</h1>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-            <span className="px-2 py-0.5 rounded-lg bg-white/50 dark:bg-white/8 border border-white/50 dark:border-white/10">
-              活跃邮箱 <strong className="font-mono">{account?.mailbox_count ?? mailboxes.length}</strong>
+            <span className="px-2.5 py-1 rounded-lg ds-subcard">
+              活跃邮箱 <strong className="font-mono text-slate-900 dark:text-white">{account?.mailbox_count ?? mailboxes.length}</strong>
               {!account?.is_admin && account?.max_mailboxes_per_user ? `/${account.max_mailboxes_per_user}` : ''}
             </span>
-            <span className="px-2 py-0.5 rounded-lg bg-white/50 dark:bg-white/8 border border-white/50 dark:border-white/10">
+            <span className="px-2.5 py-1 rounded-lg ds-subcard">
               永久额度{' '}
-              <strong className="font-mono">
+              <strong className="font-mono text-slate-900 dark:text-white">
                 {account?.permanent_mailbox_count ?? 0}/{account?.is_admin ? '∞' : account?.permanent_mailbox_quota ?? 0}
               </strong>
             </span>
@@ -221,7 +221,7 @@ export function WorkspacePage() {
             type="button"
             onClick={() => quickCreateMutation.mutate()}
             disabled={quickCreateMutation.isPending}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 shadow-sm shadow-indigo-600/25 cursor-pointer transition-colors"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ds-btn-primary disabled:opacity-50 cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>{quickCreateMutation.isPending ? '生成中...' : '一键随机邮箱'}</span>
@@ -230,7 +230,7 @@ export function WorkspacePage() {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/55 dark:bg-white/10 border border-white/60 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:bg-white/80 dark:hover:bg-white/15 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium ds-btn-glass text-slate-800 dark:text-slate-100 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>自定义</span>
@@ -280,7 +280,7 @@ export function WorkspacePage() {
               />
             </div>
 
-            <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-900/5 dark:bg-white/5 text-[11px] font-medium">
+            <div className="flex items-center gap-1 p-0.5 rounded-xl ds-pill-track text-[11px] font-medium">
               {[
                 { id: 'all' as const, label: '全部' },
                 { id: 'temporary' as const, label: '临时' },
@@ -290,9 +290,9 @@ export function WorkspacePage() {
                   key={f.id}
                   type="button"
                   onClick={() => setMailboxFilter(f.id)}
-                  className={`flex-1 py-1 rounded-lg transition-colors cursor-pointer ${
+                  className={`flex-1 py-1 rounded-lg transition-all cursor-pointer ${
                     mailboxFilter === f.id
-                      ? 'bg-white/85 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                      ? 'ds-pill-active text-indigo-700 dark:text-indigo-300'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >

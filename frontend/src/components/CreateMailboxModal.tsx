@@ -127,7 +127,7 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 ds-btn-glass cursor-pointer"
           >
             取消
           </button>
@@ -135,7 +135,7 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
             type="submit"
             form="create-mailbox-form"
             disabled={submitting || activeDomains.length === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium ds-btn-primary disabled:opacity-50 cursor-pointer"
           >
             <Sparkles className="h-4 w-4" />
             <span>{submitting ? '创建中...' : '立即创建'}</span>
@@ -145,9 +145,9 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
     >
       <form id="create-mailbox-form" onSubmit={handleSubmit} className="space-y-4">
         {/* 实时地址预览 */}
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+        <div className="p-3.5 rounded-xl ds-subcard">
           <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">将创建的邮箱地址</div>
-          <div className="font-mono text-sm font-semibold text-indigo-600 dark:text-indigo-400 break-all">
+          <div className="font-mono text-sm font-semibold text-indigo-600 dark:text-indigo-300 break-all">
             {previewAddress}
           </div>
         </div>
@@ -162,7 +162,7 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="例如 hello_2026（仅支持小写字母、数字、-、_）"
-            className="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 font-mono"
+            className="w-full px-3.5 py-2 rounded-xl text-sm ds-input font-mono"
           />
         </div>
 
@@ -177,7 +177,7 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
             <select
               value={selectedDomain}
               onChange={(e) => setSelectedDomain(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 font-mono"
+              className="w-full px-3.5 py-2 rounded-xl text-sm ds-input font-mono"
             >
               {activeDomains.map((d) => (
                 <option key={d.id} value={d.domain}>
@@ -208,8 +208,8 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
                   onClick={() => setWildcardMode(opt.id)}
                   className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
                     wildcardMode === opt.id
-                      ? 'border-indigo-500 bg-white dark:bg-slate-900 ring-1 ring-indigo-500'
-                      : 'border-slate-200 dark:border-slate-700 hover:bg-white/70 dark:hover:bg-slate-900/50'
+                      ? 'border-indigo-500/70 bg-white/75 dark:bg-indigo-500/20 ring-1 ring-indigo-500/50 shadow-xs'
+                      : 'border-white/50 dark:border-white/10 bg-white/30 dark:bg-white/[0.04] hover:bg-white/55 dark:hover:bg-white/10'
                   }`}
                 >
                   <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">{opt.label}</div>
@@ -225,7 +225,7 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
                   value={customSubdomain}
                   onChange={(e) => setCustomSubdomain(e.target.value)}
                   placeholder={`输入子域标签如 inbox（将自动拼为 inbox.${wildcardBase}）`}
-                  className="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  className="w-full px-3 py-2 rounded-xl text-sm ds-input font-mono"
                 />
               </div>
             )}
@@ -234,10 +234,10 @@ export function CreateMailboxModal({ open, onClose, domains, onCreated }: Create
 
         {/* 永久邮箱开关 */}
         <label
-          className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors ${
+          className={`flex items-start gap-3 p-3.5 rounded-xl ds-subcard transition-colors ${
             canCreatePermanent
-              ? 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer'
-              : 'border-slate-200/60 dark:border-slate-800 opacity-60 cursor-not-allowed'
+              ? 'hover:border-indigo-400/50 cursor-pointer'
+              : 'opacity-60 cursor-not-allowed'
           }`}
         >
           <input

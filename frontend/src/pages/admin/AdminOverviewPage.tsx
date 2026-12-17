@@ -41,7 +41,7 @@ export function AdminOverviewPage({ onNavigate }: AdminOverviewPageProps) {
           <button
             type="button"
             onClick={() => statsQuery.refetch()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium ds-card text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium ds-btn-glass text-slate-700 dark:text-slate-200 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${statsQuery.isFetching ? 'animate-spin text-indigo-500' : ''}`} />
             <span>刷新数据</span>
@@ -56,7 +56,7 @@ export function AdminOverviewPage({ onNavigate }: AdminOverviewPageProps) {
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{card.label}</span>
-                <div className="h-9 w-9 rounded-xl bg-slate-50 dark:bg-slate-800/80 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl ds-subcard flex items-center justify-center">
                   {card.icon}
                 </div>
               </div>
@@ -80,7 +80,7 @@ export function AdminOverviewPage({ onNavigate }: AdminOverviewPageProps) {
               key={item.page}
               type="button"
               onClick={() => onNavigate(item.page)}
-              className="text-left p-4 rounded-2xl ds-card hover:border-indigo-400 dark:hover:border-indigo-700 transition-colors cursor-pointer space-y-1.5"
+              className="text-left p-4 rounded-2xl ds-card-interactive cursor-pointer space-y-1.5"
             >
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                 {item.icon}

@@ -134,7 +134,7 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
                   onClick={() => go(item.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                     active
-                      ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
+                      ? 'ds-btn-primary'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-white/45 dark:hover:bg-white/10'
                   }`}
                 >
@@ -152,7 +152,7 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
                   onClick={() => setAdminMenuOpen((v) => !v)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                     isAdminPage
-                      ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
+                      ? 'ds-btn-primary'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-white/45 dark:hover:bg-white/10'
                   }`}
                 >
