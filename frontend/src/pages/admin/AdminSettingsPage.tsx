@@ -95,7 +95,7 @@ export function AdminSettingsPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium cursor-pointer transition-colors ${
                 tab === t.id
                   ? 'ds-btn-primary'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-white/45 dark:hover:bg-white/10'

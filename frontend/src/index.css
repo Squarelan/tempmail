@@ -194,18 +194,28 @@ html[data-glass="on"] .ds-footer {
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)) contrast(var(--glass-contrast)) brightness(var(--glass-brightness));
 }
 
-html[data-glass="on"] .ds-menu {
+html[data-glass="on"] .ds-menu,
+html[data-glass="on"] .ds-toast {
   will-change: backdrop-filter;
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(var(--glass-saturation)) contrast(1.06) brightness(var(--glass-brightness));
   backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(var(--glass-saturation)) contrast(1.06) brightness(var(--glass-brightness));
 }
 
-/* 无壁纸浅色/深色下保证菜单可读性同时严格保留毛玻璃通透感 */
-:root[data-glass="on"]:not(.dark) .ds-menu {
+.ds-toast {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  color: var(--text-color);
+}
+
+/* 无壁纸浅色/深色下保证菜单与提示气泡可读性同时严格保留毛玻璃通透感 */
+:root[data-glass="on"]:not(.dark) .ds-menu,
+:root[data-glass="on"]:not(.dark) .ds-toast {
   background-color: rgba(var(--ds-surface-rgb), max(var(--glass-light-opacity), 0.58));
 }
 
-:root.dark[data-glass="on"] .ds-menu {
+:root.dark[data-glass="on"] .ds-menu,
+:root.dark[data-glass="on"] .ds-toast {
   background-color: rgba(var(--ds-surface-dark-rgb), max(var(--glass-dark-opacity), 0.62));
 }
 
@@ -216,6 +226,7 @@ html[data-glass="on"] .ds-modal {
 
 html[data-glass="off"] .ds-nav-bg,
 html[data-glass="off"] .ds-menu,
+html[data-glass="off"] .ds-toast,
 html[data-glass="off"] .ds-footer,
 html[data-glass="off"] .ds-modal {
   -webkit-backdrop-filter: none;

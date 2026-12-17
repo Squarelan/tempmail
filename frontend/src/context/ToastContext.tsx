@@ -43,18 +43,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none">
+      <div className="fixed bottom-14 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none">
         {items.map((item) => (
           <div
             key={item.id}
-            className="pointer-events-auto animate-fade-in flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3.5 py-2.5 text-sm shadow-lg text-slate-800 dark:text-slate-100"
+            className="pointer-events-auto animate-fade-in flex items-center gap-2.5 rounded-xl ds-toast px-3.5 py-2.5 text-sm"
           >
             {iconMap[item.type]}
             <span className="flex-1 leading-snug">{item.message}</span>
             <button
               type="button"
               onClick={() => dismiss(item.id)}
-              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded"
+              className="ds-text-subtle hover:ds-text p-0.5 rounded transition-colors cursor-pointer"
               aria-label="关闭提示"
             >
               <X className="h-3.5 w-3.5" />
