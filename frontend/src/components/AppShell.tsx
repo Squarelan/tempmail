@@ -8,16 +8,14 @@ import {
   LogOut,
   Mail,
   Menu,
-  Monitor,
-  Moon,
   Settings,
   Shield,
-  Sun,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { AppearanceMenu } from './AppearanceMenu';
 import { BrandLogo } from './BrandLogo';
-import type { NavPage, ThemeMode } from '../types/api';
+import type { NavPage } from '../types/api';
 
 interface AppShellProps {
   page: NavPage;
@@ -46,7 +44,7 @@ const ADMIN_NAV: NavItem[] = [
 ];
 
 export function AppShell({ page, onNavigate, children }: AppShellProps) {
-  const { account, publicSettings, theme, setTheme, logout } = useAuth();
+  const { account, publicSettings, logout } = useAuth();
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
   const [rightMenuOpen, setRightMenuOpen] = useState(false);
 
@@ -67,21 +65,6 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  const cycleTheme = () => {
-    const order: ThemeMode[] = ['system', 'light', 'dark'];
-    setTheme(order[(order.indexOf(theme) + 1) % order.length]);
-  };
-
-  const themeIcon =
-    theme === 'dark' ? (
-      <Moon className="h-4 w-4" />
-    ) : theme === 'light' ? (
-      <Sun className="h-4 w-4" />
-    ) : (
-      <Monitor className="h-4 w-4" />
-    );
-
-  const themeLabel = theme === 'dark' ? '深色' : theme === 'light' ? '浅色' : '系统';
   const isAdminPage = page.startsWith('admin-');
 
   const go = (id: NavPage) => {
@@ -187,17 +170,9 @@ export function AppShell({ page, onNavigate, children }: AppShellProps) {
             )}
           </nav>
 
-          {/* 右侧：主题切换 + 用户菜单 / 移动端折叠下拉菜单（.ds-menu） */}
+          {/* 右侧：外观与毛玻璃设置 + 用户菜单 / 移动端折叠下拉菜单（.ds-menu） */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={cycleTheme}
-              title={`切换主题（当前：${themeLabel}）`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-white/45 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              {themeIcon}
-              <span className="hidden sm:inline">{themeLabel}</span>
-            </button>
+            <AppearanceMenu />
 
             <div className="relative" ref={rightRef}>
               <button

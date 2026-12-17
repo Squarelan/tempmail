@@ -1,8 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, getStoredApiKey, setStoredApiKey } from '../lib/api';
+import {
+  applyAppearanceToDOM,
+  DEFAULT_APPEARANCE,
+  loadAppearance,
+  saveAppearance,
+  type AppearanceSettings,
+} from '../lib/appearance';
 import type { MeAccount, PublicSettings, ThemeMode } from '../types/api';
-
-const THEME_STORAGE = 'tm_theme';
 
 const DEFAULT_PUBLIC: PublicSettings = {
   registration_open: false,
@@ -28,7 +33,10 @@ interface AuthContextValue {
   publicSettings: PublicSettings;
   theme: ThemeMode;
   effectiveDark: boolean;
+  appearance: AppearanceSettings;
   setTheme: (mode: ThemeMode) => void;
+  updateAppearance: (patch: Partial<AppearanceSettings>) => void;
+  resetAppearance: () => void;
   login: (key: string) => Promise<MeAccount>;
   logout: () => void;
   refreshMe: () => Promise<void>;
@@ -37,44 +45,46 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function resolveDark(mode: ThemeMode): boolean {
-  if (mode === 'dark') return true;
-  if (mode === 'light') return false;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [apiKey, setApiKey] = useState<string>(() => getStoredApiKey());
   const [account, setAccount] = useState<MeAccount | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [publicSettings, setPublicSettings] = useState<PublicSettings>(DEFAULT_PUBLIC);
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem(THEME_STORAGE);
-    return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
-  });
-  const [effectiveDark, setEffectiveDark] = useState<boolean>(() => resolveDark(theme));
-
-  const applyThemeDom = useCallback((mode: ThemeMode) => {
-    const dark = resolveDark(mode);
-    setEffectiveDark(dark);
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  }, []);
+  const [appearance, setAppearance] = useState<AppearanceSettings>(() => loadAppearance());
+  const [effectiveDark, setEffectiveDark] = useState<boolean>(() => applyAppearanceToDOM(loadAppearance()));
 
   useEffect(() => {
-    applyThemeDom(theme);
+    setEffectiveDark(applyAppearanceToDOM(appearance));
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
-      if (theme === 'system') applyThemeDom('system');
+      if (appearance.mode === 'system') {
+        setEffectiveDark(applyAppearanceToDOM(appearance));
+      }
     };
     mq.addEventListener?.('change', onChange);
     return () => mq.removeEventListener?.('change', onChange);
-  }, [theme, applyThemeDom]);
+  }, [appearance]);
 
-  const setTheme = useCallback((mode: ThemeMode) => {
-    localStorage.setItem(THEME_STORAGE, mode);
-    setThemeState(mode);
+  const updateAppearance = useCallback((patch: Partial<AppearanceSettings>) => {
+    setAppearance((prev) => {
+      const next = { ...prev, ...patch };
+      saveAppearance(next);
+      return next;
+    });
   }, []);
+
+  const resetAppearance = useCallback(() => {
+    const next = { ...DEFAULT_APPEARANCE };
+    saveAppearance(next);
+    setAppearance(next);
+  }, []);
+
+  const setTheme = useCallback(
+    (mode: ThemeMode) => {
+      updateAppearance({ mode });
+    },
+    [updateAppearance],
+  );
 
   const refreshPublicSettings = useCallback(async () => {
     try {
@@ -158,9 +168,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         account,
         loading,
         publicSettings,
-        theme,
+        theme: appearance.mode,
         effectiveDark,
+        appearance,
         setTheme,
+        updateAppearance,
+        resetAppearance,
         login,
         logout,
         refreshMe,

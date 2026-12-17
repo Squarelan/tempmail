@@ -7,10 +7,7 @@ import {
   EyeOff,
   KeyRound,
   Lock,
-  Monitor,
-  Moon,
   ShieldCheck,
-  Sun,
   UserPlus,
 } from 'lucide-react';
 import { api } from '../lib/api';
@@ -18,11 +15,11 @@ import { downloadTextFile } from '../lib/utils';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { CopyButton } from '../components/ui/CopyButton';
+import { AppearanceMenu } from '../components/AppearanceMenu';
 import { BrandLogo } from '../components/BrandLogo';
-import type { ThemeMode } from '../types/api';
 
 export function AuthPage() {
-  const { publicSettings, theme, setTheme, login } = useAuth();
+  const { publicSettings, login } = useAuth();
   const { toast } = useToast();
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -34,11 +31,6 @@ export function AuthPage() {
 
   const [registered, setRegistered] = useState<{ username: string; apiKey: string } | null>(null);
   const [savedChecked, setSavedChecked] = useState(false);
-
-  const cycleTheme = () => {
-    const order: ThemeMode[] = ['system', 'light', 'dark'];
-    setTheme(order[(order.indexOf(theme) + 1) % order.length]);
-  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,14 +102,7 @@ export function AuthPage() {
             <span className="font-bold text-sm text-slate-900 dark:text-white">{publicSettings.site_title}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={cycleTheme}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 bg-white/35 dark:bg-white/10 border border-white/50 dark:border-white/15 hover:bg-white/55 dark:hover:bg-white/15 cursor-pointer"
-          >
-            {theme === 'dark' ? <Moon className="h-3.5 w-3.5" /> : theme === 'light' ? <Sun className="h-3.5 w-3.5" /> : <Monitor className="h-3.5 w-3.5" />}
-            <span>{theme === 'dark' ? '深色' : theme === 'light' ? '浅色' : '系统'}</span>
-          </button>
+          <AppearanceMenu />
         </div>
       </header>
 
