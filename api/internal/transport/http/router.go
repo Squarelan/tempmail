@@ -128,6 +128,8 @@ func NewRouter(cfg *config.Config, db *store.Store, rdb *redis.Client, hub *real
 			admin.POST("/domains", domainH.Add)
 			admin.DELETE("/domains/:id", domainH.Delete)
 			admin.PUT("/domains/:id/toggle", domainH.Toggle)
+			admin.PUT("/domains/:id/admin-only", domainH.SetAdminOnly)
+			admin.POST("/domains/admin-only/batch", domainH.BatchSetAdminOnly)
 			admin.POST("/domains/mx-import", domainH.MXImport)
 			admin.POST("/domains/mx-register", domainH.MXRegister)
 			admin.GET("/domains/:id/status", domainH.GetStatus)

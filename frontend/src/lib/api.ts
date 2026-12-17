@@ -195,6 +195,16 @@ export const api = {
         method: 'PUT',
         body: JSON.stringify({ active }),
       }),
+    setDomainAdminOnly: (id: number, admin_only: boolean) =>
+      request<{ message: string; admin_only: boolean }>(`/api/admin/domains/${id}/admin-only`, {
+        method: 'PUT',
+        body: JSON.stringify({ admin_only }),
+      }),
+    batchSetDomainsAdminOnly: (payload: { ids?: number[]; all?: boolean; admin_only: boolean }) =>
+      request<{ message: string; affected: number; admin_only: boolean }>('/api/admin/domains/admin-only/batch', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
     deleteDomain: (id: number, force = false) =>
       request<{ message: string }>(`/api/admin/domains/${id}${force ? '?force=true' : ''}`, {
         method: 'DELETE',

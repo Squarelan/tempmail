@@ -127,7 +127,16 @@ func (h *DomainHandler) Add(c *gin.Context) {
 }
 
 func (h *DomainHandler) List(c *gin.Context) {
-	domains, err := h.store.ListDomains(c.Request.Context())
+	account := middleware.GetAccount(c)
+	var (
+		domains []model.Domain
+		err     error
+	)
+	if account != nil && account.IsAdmin {
+		domains, err = h.store.ListDomains(c.Request.Context())
+	} else {
+		domains, err = h.store.ListPublicDomains(c.Request.Context())
+	}
 	if err != nil {
 		respondInternalError(c, "list_domains", err)
 		return
@@ -202,6 +211,61 @@ func (h *DomainHandler) Toggle(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "domain updated"})
 }
 
+func (h *DomainHandler) SetAdminOnly(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		respondError(c, http.StatusBadRequest, "INVALID_ID", "invalid domain id")
+		return
+	}
+
+	var req struct {
+		AdminOnly bool `json:"admin_only"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		respondError(c, http.StatusBadRequest, "INVALID_REQUEST", "invalid request payload")
+		return
+	}
+
+	if err := h.store.SetDomainAdminOnly(c.Request.Context(), id, req.AdminOnly); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			respondError(c, http.StatusNotFound, "NOT_FOUND", "domain not found")
+			return
+		}
+		respondInternalError(c, "set_domain_admin_only", err)
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "domain visibility updated", "admin_only": req.AdminOnly})
+}
+
+func (h *DomainHandler) BatchSetAdminOnly(c *gin.Context) {
+	var req struct {
+		IDs       []int `json:"ids"`
+		All       bool  `json:"all"`
+		AdminOnly bool  `json:"admin_only"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		respondError(c, http.StatusBadRequest, "INVALID_REQUEST", "invalid request payload")
+		return
+	}
+	if !req.All && len(req.IDs) == 0 {
+		respondError(c, http.StatusBadRequest, "INVALID_REQUEST", "ids or all=true is required")
+		return
+	}
+
+	affected, err := h.store.BatchSetDomainsAdminOnly(c.Request.Context(), req.IDs, req.All, req.AdminOnly)
+	if err != nil {
+		respondInternalError(c, "batch_set_domains_admin_only", err)
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message":    "domains visibility updated",
+		"affected":   affected,
+		"admin_only": req.AdminOnly,
+	})
+}
+
 func (h *DomainHandler) MXImport(c *gin.Context) {
 	account := middleware.GetAccount(c)
 	var req struct {
@@ -274,8 +338,12 @@ func (h *DomainHandler) MXRegister(c *gin.Context) {
 	hostname := h.getServerHostname(ctx)
 	dnsRequired := h.buildDNSRecords(normalizedDomain, serverIP, hostname)
 
-	// 若域名已存在，优先检查是否被管理员手动禁用
+	// 若域名已存在，优先检查是否被管理员手动禁用或设为仅管理员
 	if existing, err := h.store.GetDomainByNameAnyStatus(ctx, normalizedDomain); err == nil {
+		if existing.AdminOnly && !account.IsAdmin {
+			respondError(c, http.StatusForbidden, "DOMAIN_ADMIN_ONLY", "该域名仅限管理员使用")
+			return
+		}
 		if existing.Status == "disabled" && existing.DisabledByAdmin && !account.IsAdmin {
 			respondError(c, http.StatusForbidden, "DOMAIN_DISABLED_BY_ADMIN", "该域名已被管理员停用，无法重新提交")
 			return
@@ -377,8 +445,9 @@ func (h *DomainHandler) GetStatus(c *gin.Context) {
 		return
 	}
 
+	account := middleware.GetAccount(c)
 	domain, err := h.store.GetDomainByID(c.Request.Context(), id)
-	if err != nil {
+	if err != nil || (domain.AdminOnly && (account == nil || !account.IsAdmin)) {
 		respondError(c, http.StatusNotFound, "NOT_FOUND", "domain not found")
 		return
 	}
@@ -389,6 +458,7 @@ func (h *DomainHandler) GetStatus(c *gin.Context) {
 		"status":            domain.Status,
 		"is_active":         domain.IsActive,
 		"disabled_by_admin": domain.DisabledByAdmin,
+		"admin_only":        domain.AdminOnly,
 		"mx_checked_at":     domain.MxCheckedAt,
 	})
 }

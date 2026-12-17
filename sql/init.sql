@@ -37,6 +37,7 @@ CREATE TABLE domains (
     is_active         BOOLEAN      NOT NULL DEFAULT TRUE,
     status            VARCHAR(16)  NOT NULL DEFAULT 'active',  -- active / pending / disabled
     disabled_by_admin BOOLEAN      NOT NULL DEFAULT FALSE,
+    admin_only        BOOLEAN      NOT NULL DEFAULT FALSE,
     submitted_by      UUID         REFERENCES accounts(id) ON DELETE SET NULL,
     supports_single   BOOLEAN      NOT NULL DEFAULT FALSE,
     supports_wildcard BOOLEAN      NOT NULL DEFAULT FALSE,

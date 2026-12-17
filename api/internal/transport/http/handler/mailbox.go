@@ -129,6 +129,10 @@ func (h *MailboxHandler) Create(c *gin.Context) {
 				respondError(c, http.StatusBadRequest, "DOMAIN_INACTIVE", "wildcard domain rule not found or not active: "+normalizedDomain)
 				return
 			}
+			if found.AdminOnly && !account.IsAdmin {
+				respondError(c, http.StatusForbidden, "DOMAIN_ADMIN_ONLY", "该域名仅限管理员使用")
+				return
+			}
 			domainRecord = found
 			targetDomain = normalizedDomain
 		} else {
@@ -141,6 +145,10 @@ func (h *MailboxHandler) Create(c *gin.Context) {
 				respondError(c, http.StatusBadRequest, "DOMAIN_INACTIVE", "domain not found or not active: "+normalizedDomain)
 				return
 			}
+			if found.AdminOnly && !account.IsAdmin {
+				respondError(c, http.StatusForbidden, "DOMAIN_ADMIN_ONLY", "该域名仅限管理员使用")
+				return
+			}
 			domainRecord = found
 			targetDomain = normalizedDomain
 		}
@@ -149,19 +157,25 @@ func (h *MailboxHandler) Create(c *gin.Context) {
 			respondError(c, http.StatusBadRequest, "AUTO_REQUIRES_WILDCARD", "auto_subdomain requires domain to be a wildcard rule like *.example.com")
 			return
 		}
-		// 优先使用管理员配置的 default_domain（若为活跃精确域名）
+		// 优先使用管理员配置的 default_domain（若为活跃精确域名且当前账号有权限使用）
 		if defDom, err := h.store.GetSetting(ctx, "default_domain"); err == nil {
 			defDom = strings.TrimSpace(strings.ToLower(defDom))
 			if defDom != "" && !store.IsWildcardDomain(defDom) {
 				if found, err := h.store.GetDomainByName(ctx, defDom); err == nil {
-					domainRecord = found
-					targetDomain = found.Domain
+					if account.IsAdmin || !found.AdminOnly {
+						domainRecord = found
+						targetDomain = found.Domain
+					}
 				}
 			}
 		}
 		if domainRecord == nil {
-			found, err := h.store.GetRandomActiveDomain(ctx)
+			found, err := h.store.GetRandomActiveDomain(ctx, account.IsAdmin)
 			if err != nil {
+				if !account.IsAdmin {
+					respondError(c, http.StatusForbidden, "NO_PUBLIC_DOMAINS", "当前暂无对普通用户开放的可用根域名，请指定可用域名或联系管理员")
+					return
+				}
 				respondError(c, http.StatusServiceUnavailable, "NO_ACTIVE_DOMAINS", "no active domains available")
 				return
 			}

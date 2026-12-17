@@ -16,13 +16,13 @@ import (
 
 const (
 	mxLookupTimeout  = 5 * time.Second
-	domainSelectCols = `id, domain, is_active, status, disabled_by_admin, submitted_by, supports_single, supports_wildcard, created_at, mx_checked_at`
+	domainSelectCols = `id, domain, is_active, status, disabled_by_admin, admin_only, submitted_by, supports_single, supports_wildcard, created_at, mx_checked_at`
 )
 
 func scanDomain(row pgx.Row) (*model.Domain, error) {
 	var d model.Domain
 	err := row.Scan(
-		&d.ID, &d.Domain, &d.IsActive, &d.Status, &d.DisabledByAdmin,
+		&d.ID, &d.Domain, &d.IsActive, &d.Status, &d.DisabledByAdmin, &d.AdminOnly,
 		&d.SubmittedBy, &d.SupportsSingle, &d.SupportsWildcard, &d.CreatedAt, &d.MxCheckedAt,
 	)
 	if err != nil {
@@ -109,6 +109,23 @@ func (s *Store) ListDomains(ctx context.Context) ([]model.Domain, error) {
 	return out, rows.Err()
 }
 
+func (s *Store) ListPublicDomains(ctx context.Context) ([]model.Domain, error) {
+	rows, err := s.pool.Query(ctx, `SELECT `+domainSelectCols+` FROM domains WHERE admin_only = FALSE ORDER BY created_at`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := make([]model.Domain, 0)
+	for rows.Next() {
+		d, err := scanDomain(rows)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, *d)
+	}
+	return out, rows.Err()
+}
+
 func (s *Store) GetActiveDomains(ctx context.Context) ([]model.Domain, error) {
 	rows, err := s.pool.Query(ctx, `SELECT `+domainSelectCols+` FROM domains WHERE is_active = TRUE`)
 	if err != nil {
@@ -126,10 +143,16 @@ func (s *Store) GetActiveDomains(ctx context.Context) ([]model.Domain, error) {
 	return out, rows.Err()
 }
 
-func (s *Store) GetRandomActiveDomain(ctx context.Context) (*model.Domain, error) {
+func (s *Store) GetRandomActiveDomain(ctx context.Context, allowAdminOnly bool) (*model.Domain, error) {
+	if allowAdminOnly {
+		return scanDomain(s.pool.QueryRow(ctx,
+			`SELECT `+domainSelectCols+` FROM domains
+			 WHERE is_active = TRUE AND LEFT(domain, 2) <> '*.' ORDER BY RANDOM() LIMIT 1`,
+		))
+	}
 	return scanDomain(s.pool.QueryRow(ctx,
 		`SELECT `+domainSelectCols+` FROM domains
-		 WHERE is_active = TRUE AND LEFT(domain, 2) <> '*.' ORDER BY RANDOM() LIMIT 1`,
+		 WHERE is_active = TRUE AND admin_only = FALSE AND LEFT(domain, 2) <> '*.' ORDER BY RANDOM() LIMIT 1`,
 	))
 }
 
@@ -328,6 +351,38 @@ func (s *Store) ToggleDomain(ctx context.Context, domainID int, active bool) err
 		return pgx.ErrNoRows
 	}
 	return nil
+}
+
+func (s *Store) SetDomainAdminOnly(ctx context.Context, domainID int, adminOnly bool) error {
+	tag, err := s.pool.Exec(ctx,
+		`UPDATE domains SET admin_only = $1 WHERE id = $2`,
+		adminOnly, domainID,
+	)
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() == 0 {
+		return pgx.ErrNoRows
+	}
+	return nil
+}
+
+func (s *Store) BatchSetDomainsAdminOnly(ctx context.Context, ids []int, applyAll bool, adminOnly bool) (int64, error) {
+	if applyAll {
+		tag, err := s.pool.Exec(ctx, `UPDATE domains SET admin_only = $1`, adminOnly)
+		if err != nil {
+			return 0, err
+		}
+		return tag.RowsAffected(), nil
+	}
+	if len(ids) == 0 {
+		return 0, nil
+	}
+	tag, err := s.pool.Exec(ctx, `UPDATE domains SET admin_only = $1 WHERE id = ANY($2)`, adminOnly, ids)
+	if err != nil {
+		return 0, err
+	}
+	return tag.RowsAffected(), nil
 }
 
 func CheckDomainMX(ctx context.Context, domain, serverIP, smtpHostname string) (matched bool, mxHosts []string, status string) {

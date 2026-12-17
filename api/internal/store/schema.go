@@ -14,6 +14,7 @@ func (s *Store) EnsureSchema(ctx context.Context) error {
 		`CREATE UNIQUE INDEX IF NOT EXISTS idx_accounts_github_id ON accounts (github_id) WHERE github_id IS NOT NULL AND github_id <> ''`,
 		`CREATE UNIQUE INDEX IF NOT EXISTS idx_accounts_linuxdo_id ON accounts (linuxdo_id) WHERE linuxdo_id IS NOT NULL AND linuxdo_id <> ''`,
 		`ALTER TABLE domains ADD COLUMN IF NOT EXISTS disabled_by_admin BOOLEAN NOT NULL DEFAULT FALSE`,
+		`ALTER TABLE domains ADD COLUMN IF NOT EXISTS admin_only BOOLEAN NOT NULL DEFAULT FALSE`,
 		`ALTER TABLE domains ADD COLUMN IF NOT EXISTS submitted_by UUID REFERENCES accounts(id) ON DELETE SET NULL`,
 		`ALTER TABLE domains ADD COLUMN IF NOT EXISTS supports_single BOOLEAN NOT NULL DEFAULT FALSE`,
 		`ALTER TABLE domains ADD COLUMN IF NOT EXISTS supports_wildcard BOOLEAN NOT NULL DEFAULT FALSE`,

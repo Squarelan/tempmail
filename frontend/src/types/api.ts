@@ -49,6 +49,7 @@ export interface Domain {
   is_active: boolean;
   status: 'active' | 'pending' | 'disabled' | string;
   disabled_by_admin?: boolean;
+  admin_only?: boolean;
   submitted_by?: string | null;
   supports_single?: boolean;
   supports_wildcard?: boolean;

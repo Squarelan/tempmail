@@ -27,6 +27,7 @@ type Domain struct {
 	IsActive         bool       `json:"is_active"`
 	Status           string     `json:"status"` // active | pending | disabled
 	DisabledByAdmin  bool       `json:"disabled_by_admin"`
+	AdminOnly        bool       `json:"admin_only"`
 	SubmittedBy      *uuid.UUID `json:"submitted_by,omitempty"`
 	SupportsSingle   bool       `json:"supports_single"`
 	SupportsWildcard bool       `json:"supports_wildcard"`
