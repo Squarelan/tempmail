@@ -33,24 +33,27 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`ds-menu w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-2xl overflow-hidden`}
+        className={`ds-modal w-full ${maxWidthClass} max-h-[90vh] flex flex-col overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-900/10 dark:border-white/10">
+        <div
+          className="flex items-start justify-between gap-3 px-5 py-3.5 border-b"
+          style={{ borderColor: 'var(--divider-color)' }}
+        >
           <div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
-            {subtitle && <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{subtitle}</p>}
+            <h3 className="text-[15px] font-semibold ds-text">{title}</h3>
+            {subtitle && <p className="mt-0.5 text-xs ds-text-muted">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-900/5 dark:hover:bg-white/10 cursor-pointer"
+            className="p-1.5 rounded-lg ds-text-muted hover:ds-text hover:bg-[var(--hover-bg-color)] cursor-pointer transition-colors"
             aria-label="关闭弹窗"
           >
             <X className="h-4 w-4" />
@@ -60,7 +63,13 @@ export function Modal({
         <div className="px-5 py-4 overflow-y-auto flex-1">{children}</div>
 
         {footer && (
-          <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-slate-900/10 dark:border-white/10 bg-white/30 dark:bg-black/20">
+          <div
+            className="flex items-center justify-end gap-2 px-5 py-3 border-t"
+            style={{
+              borderColor: 'var(--divider-color)',
+              backgroundColor: 'var(--fill-1)',
+            }}
+          >
             {footer}
           </div>
         )}

@@ -86,12 +86,9 @@ export function AuthPage() {
       {/* 顶部毛玻璃栏 */}
       <header
         className="ds-nav-bg sticky top-0 z-20"
-        style={{
-          paddingTop: 'env(safe-area-inset-top)',
-          height: 'calc(3.5rem + env(safe-area-inset-top))',
-        }}
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
-        <div className="h-14 max-w-6xl mx-auto px-4 flex items-center justify-between">
+        <div className="h-14 md:h-16 max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <BrandLogo
               logoUrl={publicSettings.site_logo_url}
@@ -99,7 +96,7 @@ export function AuthPage() {
               title={publicSettings.site_title}
               size="sm"
             />
-            <span className="font-bold text-sm text-slate-900 dark:text-white">{publicSettings.site_title}</span>
+            <span className="font-semibold text-[15px] ds-text">{publicSettings.site_title}</span>
           </div>
 
           <AppearanceMenu />
@@ -116,14 +113,14 @@ export function AuthPage() {
               size="lg"
               className="mx-auto"
             />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl font-bold tracking-tight ds-text">
               {publicSettings.site_title}
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300">{publicSettings.site_subtitle}</p>
+            <p className="text-sm ds-text-muted">{publicSettings.site_subtitle}</p>
           </div>
 
-          {/* 通透毛玻璃卡片 */}
-          <div className="ds-card rounded-2xl p-6">
+          {/* 1:1 极简/壁纸毛玻璃卡片 */}
+          <div className="ds-card rounded-xl p-6">
             {registered ? (
               <div className="space-y-4 animate-fade-in">
                 <div className="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400">

@@ -322,11 +322,15 @@ export function WorkspacePage() {
                   <div
                     key={mb.id}
                     onClick={() => handleSelectMailbox(mb)}
-                    className={`group px-3.5 py-3 cursor-pointer transition-colors ${
+                    className="group px-3.5 py-3 cursor-pointer transition-colors border-l-3"
+                    style={
                       selected
-                        ? 'bg-indigo-500/14 dark:bg-indigo-500/22 border-l-3 border-l-indigo-500'
-                        : 'hover:bg-white/40 dark:hover:bg-white/6 border-l-3 border-l-transparent'
-                    }`}
+                        ? {
+                            backgroundColor: 'var(--accent-light-color)',
+                            borderLeftColor: 'var(--accent-color)',
+                          }
+                        : { borderLeftColor: 'transparent' }
+                    }
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
@@ -382,12 +386,13 @@ export function WorkspacePage() {
                     </div>
 
                     {!mb.is_permanent && (
-                      <div className="mt-2 h-1 w-full rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                      <div className="mt-2 h-1 w-full rounded-full overflow-hidden" style={{ backgroundColor: 'var(--progress-bg-color)' }}>
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${
-                            ttl.urgent ? 'bg-rose-500' : 'bg-gradient-to-r from-indigo-500 to-sky-500'
-                          }`}
-                          style={{ width: `${ttl.percent}%` }}
+                          className="h-full rounded-full transition-all duration-500"
+                          style={{
+                            width: `${ttl.percent}%`,
+                            backgroundColor: ttl.urgent ? '#ef4444' : 'var(--accent-color)',
+                          }}
                         />
                       </div>
                     )}

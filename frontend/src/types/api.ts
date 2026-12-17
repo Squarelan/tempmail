@@ -13,6 +13,16 @@ export interface PublicSettings {
   apikey_login_enabled: boolean;
   oauth_github_enabled: boolean;
   oauth_linuxdo_enabled: boolean;
+  ui_theme_preset?: string;
+  ui_glass_enabled?: boolean;
+  ui_glass_blur?: string;
+  ui_glass_light_opacity?: string;
+  ui_glass_dark_opacity?: string;
+  ui_glass_saturation?: string;
+  ui_wallpaper_enabled?: boolean;
+  ui_wallpaper_url?: string;
+  ui_wallpaper_brightness?: string;
+  ui_wallpaper_blur?: string;
 }
 
 export interface MeAccount {

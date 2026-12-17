@@ -127,6 +127,16 @@ INSERT INTO app_settings (key, value) VALUES ('rate_limit_enabled', 'true') ON C
 INSERT INTO app_settings (key, value) VALUES ('apikey_login_enabled', 'true') ON CONFLICT DO NOTHING;
 INSERT INTO app_settings (key, value) VALUES ('oauth_github_enabled', 'false') ON CONFLICT DO NOTHING;
 INSERT INTO app_settings (key, value) VALUES ('oauth_linuxdo_enabled', 'false') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_theme_preset', 'vercel-black') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_glass_enabled', 'true') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_glass_blur', '8') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_glass_light_opacity', '0.18') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_glass_dark_opacity', '0.20') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_glass_saturation', '100') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_wallpaper_enabled', 'false') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_wallpaper_url', '') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_wallpaper_brightness', '75') ON CONFLICT DO NOTHING;
+INSERT INTO app_settings (key, value) VALUES ('ui_wallpaper_blur', '5') ON CONFLICT DO NOTHING;
 INSERT INTO app_settings (key, value) VALUES ('total_emails_received', '0') ON CONFLICT DO NOTHING;
 INSERT INTO app_settings (key, value) VALUES ('unknown_recipient_policy', 'claimable') ON CONFLICT DO NOTHING;
 INSERT INTO app_settings (key, value) VALUES ('catchall_admin_account_id', '') ON CONFLICT DO NOTHING;

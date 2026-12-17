@@ -1,12 +1,34 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-glass="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>TempMail — 现代临时邮箱工作台</title>
+  <title>TempMail — 临时邮箱工作台</title>
   <meta name="description" content="安全隔离、高并发的自托管临时邮箱平台" />
   <meta name="color-scheme" content="light dark" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='5.5' y='8.5' width='21' height='15' rx='3' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7 10.5L15.1 16.5C15.65 16.9 16.35 16.9 16.9 16.5L25 10.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" id="metaThemeColor" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b82f6'/%3E%3Crect x='5.5' y='8.5' width='21' height='15' rx='3' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7 10.5L15.1 16.5C15.65 16.9 16.35 16.9 16.9 16.5L25 10.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var m = 'system', g = true;
+      try {
+        var raw = JSON.parse(localStorage.getItem('tm_appearance_v2') || 'null');
+        if (raw && typeof raw === 'object') {
+          if (raw.mode === 'light' || raw.mode === 'dark' || raw.mode === 'system') m = raw.mode;
+          if (typeof raw.glass === 'boolean') g = raw.glass;
+        } else {
+          var leg = localStorage.getItem('tm_theme');
+          if (leg === 'light' || leg === 'dark') m = leg;
+        }
+      } catch (e) {}
+      var dark = m === 'dark' || (m === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.setAttribute('data-glass', g ? 'on' : 'off');
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      var mc = document.getElementById('metaThemeColor');
+      if (mc) mc.content = dark ? '#000000' : '#f8f8f9';
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>

@@ -37,6 +37,19 @@ func (h *SettingHandler) GetPublic(c *gin.Context) {
 	apiKeyLogin := h.store.GetBoolSetting(ctx, "apikey_login_enabled", true)
 	githubEnabled := h.cfg.GitHubOAuthConfigured() && h.store.GetBoolSetting(ctx, "oauth_github_enabled", false)
 	linuxdoEnabled := h.cfg.LinuxDOOAuthConfigured() && h.store.GetBoolSetting(ctx, "oauth_linuxdo_enabled", false)
+	uiPreset, _ := h.store.GetSetting(ctx, "ui_theme_preset")
+	if strings.TrimSpace(uiPreset) == "" {
+		uiPreset = "vercel-black"
+	}
+	uiGlass := h.store.GetBoolSetting(ctx, "ui_glass_enabled", true)
+	uiGlassBlur, _ := h.store.GetSetting(ctx, "ui_glass_blur")
+	uiGlassLightOp, _ := h.store.GetSetting(ctx, "ui_glass_light_opacity")
+	uiGlassDarkOp, _ := h.store.GetSetting(ctx, "ui_glass_dark_opacity")
+	uiGlassSat, _ := h.store.GetSetting(ctx, "ui_glass_saturation")
+	uiWallpaperEnabled := h.store.GetBoolSetting(ctx, "ui_wallpaper_enabled", false)
+	uiWallpaperURL, _ := h.store.GetSetting(ctx, "ui_wallpaper_url")
+	uiWallpaperBrightness, _ := h.store.GetSetting(ctx, "ui_wallpaper_brightness")
+	uiWallpaperBlur, _ := h.store.GetSetting(ctx, "ui_wallpaper_blur")
 
 	c.JSON(http.StatusOK, gin.H{
 		"registration_open":       regOpen,
@@ -53,6 +66,16 @@ func (h *SettingHandler) GetPublic(c *gin.Context) {
 		"apikey_login_enabled":    apiKeyLogin,
 		"oauth_github_enabled":    githubEnabled,
 		"oauth_linuxdo_enabled":   linuxdoEnabled,
+		"ui_theme_preset":         strings.TrimSpace(uiPreset),
+		"ui_glass_enabled":        uiGlass,
+		"ui_glass_blur":           strings.TrimSpace(uiGlassBlur),
+		"ui_glass_light_opacity":  strings.TrimSpace(uiGlassLightOp),
+		"ui_glass_dark_opacity":   strings.TrimSpace(uiGlassDarkOp),
+		"ui_glass_saturation":     strings.TrimSpace(uiGlassSat),
+		"ui_wallpaper_enabled":    uiWallpaperEnabled,
+		"ui_wallpaper_url":        strings.TrimSpace(uiWallpaperURL),
+		"ui_wallpaper_brightness": strings.TrimSpace(uiWallpaperBrightness),
+		"ui_wallpaper_blur":       strings.TrimSpace(uiWallpaperBlur),
 	})
 }
 
@@ -102,6 +125,16 @@ func (h *SettingHandler) AdminUpdate(c *gin.Context) {
 		"subdomain_wordlist":         true,
 		"unknown_recipient_policy":   true,
 		"catchall_admin_account_id":  true,
+		"ui_theme_preset":            true,
+		"ui_glass_enabled":           true,
+		"ui_glass_blur":              true,
+		"ui_glass_light_opacity":     true,
+		"ui_glass_dark_opacity":      true,
+		"ui_glass_saturation":        true,
+		"ui_wallpaper_enabled":       true,
+		"ui_wallpaper_url":           true,
+		"ui_wallpaper_brightness":    true,
+		"ui_wallpaper_blur":          true,
 	}
 
 	ctx := c.Request.Context()
@@ -111,7 +144,8 @@ func (h *SettingHandler) AdminUpdate(c *gin.Context) {
 			return
 		}
 		switch k {
-		case "registration_open", "rate_limit_enabled", "apikey_login_enabled", "oauth_github_enabled", "oauth_linuxdo_enabled":
+		case "registration_open", "rate_limit_enabled", "apikey_login_enabled", "oauth_github_enabled", "oauth_linuxdo_enabled",
+			"ui_glass_enabled", "ui_wallpaper_enabled":
 			lv := strings.ToLower(strings.TrimSpace(v))
 			if lv != "true" && lv != "false" {
 				respondError(c, http.StatusBadRequest, "INVALID_SETTING", k+" must be true or false")
@@ -132,12 +166,55 @@ func (h *SettingHandler) AdminUpdate(c *gin.Context) {
 				return
 			}
 			v = strconv.Itoa(n)
-		case "site_logo_url":
+		case "site_logo_url", "ui_wallpaper_url":
 			v = strings.TrimSpace(v)
 			if v != "" && !strings.HasPrefix(v, "https://") && !strings.HasPrefix(v, "http://") && !strings.HasPrefix(v, "/") {
-				respondError(c, http.StatusBadRequest, "INVALID_SETTING", "site_logo_url must start with https://, http://, or /")
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", k+" must start with https://, http://, or /")
 				return
 			}
+		case "ui_theme_preset":
+			v = strings.TrimSpace(strings.ToLower(v))
+			switch v {
+			case "vercel-black", "graphite-gray", "classic-blue-black", "warm-black", "cool-black":
+			default:
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", "invalid ui_theme_preset")
+				return
+			}
+		case "ui_glass_blur":
+			n, err := strconv.Atoi(strings.TrimSpace(v))
+			if err != nil || n < 0 || n > 32 {
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", "ui_glass_blur must be between 0 and 32")
+				return
+			}
+			v = strconv.Itoa(n)
+		case "ui_glass_saturation":
+			n, err := strconv.Atoi(strings.TrimSpace(v))
+			if err != nil || n < 80 || n > 200 {
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", "ui_glass_saturation must be between 80 and 200")
+				return
+			}
+			v = strconv.Itoa(n)
+		case "ui_glass_light_opacity", "ui_glass_dark_opacity":
+			f, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
+			if err != nil || f < 0.05 || f > 1.0 {
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", k+" must be between 0.05 and 1.00")
+				return
+			}
+			v = strconv.FormatFloat(f, 'f', 2, 64)
+		case "ui_wallpaper_brightness":
+			n, err := strconv.Atoi(strings.TrimSpace(v))
+			if err != nil || n < 20 || n > 100 {
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", "ui_wallpaper_brightness must be between 20 and 100")
+				return
+			}
+			v = strconv.Itoa(n)
+		case "ui_wallpaper_blur":
+			n, err := strconv.Atoi(strings.TrimSpace(v))
+			if err != nil || n < 0 || n > 24 {
+				respondError(c, http.StatusBadRequest, "INVALID_SETTING", "ui_wallpaper_blur must be between 0 and 24")
+				return
+			}
+			v = strconv.Itoa(n)
 		case "default_domain":
 			v = strings.TrimSpace(strings.ToLower(v))
 			if v != "" {

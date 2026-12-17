@@ -1,14 +1,15 @@
 ﻿import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Globe, Inbox, Mail, Palette, Save, Shield } from 'lucide-react';
+import { Globe, Inbox, Mail, Palette, Save, Shield, Sparkles } from 'lucide-react';
 import { api } from '../../lib/api';
+import { APPEARANCE_PRESETS } from '../../lib/appearance';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 
-type SettingTab = 'brand' | 'mailbox' | 'mailserver' | 'catchall' | 'security';
+type SettingTab = 'brand' | 'appearance' | 'mailbox' | 'mailserver' | 'catchall' | 'security';
 
 export function AdminSettingsPage() {
-  const { refreshPublicSettings } = useAuth();
+  const { refreshPublicSettings, updateAppearance } = useAuth();
   const { toast } = useToast();
   const qc = useQueryClient();
 
@@ -65,6 +66,7 @@ export function AdminSettingsPage() {
 
   const tabs: { id: SettingTab; label: string; icon: React.ReactNode }[] = [
     { id: 'brand', label: '站点品牌', icon: <Palette className="h-4 w-4" /> },
+    { id: 'appearance', label: '默认外观与壁纸', icon: <Sparkles className="h-4 w-4" /> },
     { id: 'mailbox', label: '邮箱与配额', icon: <Mail className="h-4 w-4" /> },
     { id: 'mailserver', label: 'SMTP 与词库', icon: <Globe className="h-4 w-4" /> },
     { id: 'catchall', label: 'Catch-all', icon: <Inbox className="h-4 w-4" /> },
@@ -132,6 +134,166 @@ export function AdminSettingsPage() {
                 />
               </div>
               <SaveBar loading={saveMut.isPending} onSave={() => saveKeys(['site_title', 'site_logo', 'site_logo_url', 'site_subtitle', 'announcement'])} />
+            </div>
+          ) : tab === 'appearance' ? (
+            <div className="space-y-5">
+              <div className="p-3.5 rounded-xl ds-subcard text-xs ds-text-muted">
+                此处配置全站访客首次打开时的默认主题配色、毛玻璃参数与背景壁纸。开启自定义壁纸后，所有卡片将自动呈现真毛玻璃通透质感；访客仍可在右上角菜单临时微调个人偏好。
+              </div>
+
+              {/* 默认主题配色预设 */}
+              <div>
+                <label className="block text-xs font-medium ds-text mb-2">全站默认主题预设</label>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  {APPEARANCE_PRESETS.map((p) => {
+                    const active = (form.ui_theme_preset || 'vercel-black') === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => updateField('ui_theme_preset', p.id)}
+                        className="flex items-center gap-2.5 p-2.5 rounded-xl border text-left cursor-pointer transition-colors"
+                        style={
+                          active
+                            ? {
+                                borderColor: 'var(--accent-color)',
+                                backgroundColor: 'var(--accent-light-color)',
+                              }
+                            : {
+                                borderColor: 'var(--border-color)',
+                                backgroundColor: 'var(--fill-1)',
+                              }
+                        }
+                      >
+                        <span className="ds-swatch pointer-events-none" aria-checked={active}>
+                          <span style={{ backgroundColor: p.surfaceColorDark }} />
+                          <span style={{ backgroundColor: p.surfaceColor }} />
+                          <span style={{ backgroundColor: p.brandColor }} />
+                        </span>
+                        <span className="text-xs font-medium ds-text truncate">{p.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 默认毛玻璃开关与参数 */}
+              <ToggleRow
+                title="默认启用毛玻璃效果"
+                desc="顶栏、底栏与浮层菜单启用模糊折射；配合壁纸时所有卡片同步透出壁纸"
+                checked={form.ui_glass_enabled !== 'false'}
+                onChange={(v) => updateField('ui_glass_enabled', v ? 'true' : 'false')}
+              />
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <FieldInput
+                  label="浅色毛玻璃透明度 (0.05–1.00)"
+                  type="number"
+                  value={form.ui_glass_light_opacity || '0.18'}
+                  onChange={(v) => updateField('ui_glass_light_opacity', v)}
+                  hint="推荐 0.18"
+                />
+                <FieldInput
+                  label="深色毛玻璃透明度 (0.05–1.00)"
+                  type="number"
+                  value={form.ui_glass_dark_opacity || '0.20'}
+                  onChange={(v) => updateField('ui_glass_dark_opacity', v)}
+                  hint="推荐 0.20"
+                />
+                <FieldInput
+                  label="模糊半径 Blur (0–32 px)"
+                  type="number"
+                  value={form.ui_glass_blur || '8'}
+                  onChange={(v) => updateField('ui_glass_blur', v)}
+                  hint="推荐 8"
+                />
+                <FieldInput
+                  label="色彩饱和度 (80–200 %)"
+                  type="number"
+                  value={form.ui_glass_saturation || '100'}
+                  onChange={(v) => updateField('ui_glass_saturation', v)}
+                  hint="推荐 100"
+                />
+              </div>
+
+              {/* 默认全站背景壁纸 */}
+              <ToggleRow
+                title="默认启用全站背景壁纸"
+                desc="填写下方图片 URL 并开启后，卡片会自动切为半透明真毛玻璃透出壁纸"
+                checked={form.ui_wallpaper_enabled === 'true'}
+                onChange={(v) => updateField('ui_wallpaper_enabled', v ? 'true' : 'false')}
+              />
+
+              <FieldInput
+                label="默认背景壁纸图片 URL"
+                value={form.ui_wallpaper_url || ''}
+                onChange={(v) => updateField('ui_wallpaper_url', v)}
+                placeholder="https://example.com/wallpaper.webp"
+                hint="支持 https://、http:// 或站内 / 相对路径"
+              />
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <FieldInput
+                  label="壁纸亮度 (20–100 %)"
+                  type="number"
+                  value={form.ui_wallpaper_brightness || '75'}
+                  onChange={(v) => updateField('ui_wallpaper_brightness', v)}
+                  hint="推荐 75，避免过亮影响文字可读性"
+                />
+                <FieldInput
+                  label="壁纸模糊 (0–24 px)"
+                  type="number"
+                  value={form.ui_wallpaper_blur || '5'}
+                  onChange={(v) => updateField('ui_wallpaper_blur', v)}
+                  hint="推荐 5"
+                />
+              </div>
+
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-2 border-t" style={{ borderColor: 'var(--divider-color)' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateAppearance({
+                      preset: form.ui_theme_preset || 'vercel-black',
+                      glass: form.ui_glass_enabled !== 'false',
+                      glassBlur: Number(form.ui_glass_blur || '8'),
+                      glassLightOpacity: Number(form.ui_glass_light_opacity || '0.18'),
+                      glassDarkOpacity: Number(form.ui_glass_dark_opacity || '0.20'),
+                      glassSaturation: Number(form.ui_glass_saturation || '100'),
+                      wallpaperEnabled: form.ui_wallpaper_enabled === 'true',
+                      wallpaperUrl: (form.ui_wallpaper_url || '').trim(),
+                      wallpaperBrightness: Number(form.ui_wallpaper_brightness || '75'),
+                      wallpaperBlur: Number(form.ui_wallpaper_blur || '5'),
+                    });
+                    toast('已在当前浏览器实时预览', 'info');
+                  }}
+                  className="px-3.5 py-2 rounded-xl text-xs font-medium ds-btn-glass cursor-pointer"
+                >
+                  当前浏览器立即预览
+                </button>
+                <button
+                  type="button"
+                  disabled={saveMut.isPending}
+                  onClick={() => {
+                    saveKeys([
+                      'ui_theme_preset',
+                      'ui_glass_enabled',
+                      'ui_glass_blur',
+                      'ui_glass_light_opacity',
+                      'ui_glass_dark_opacity',
+                      'ui_glass_saturation',
+                      'ui_wallpaper_enabled',
+                      'ui_wallpaper_url',
+                      'ui_wallpaper_brightness',
+                      'ui_wallpaper_blur',
+                    ]);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold ds-btn-primary disabled:opacity-50 cursor-pointer"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>{saveMut.isPending ? '保存中...' : '保存并全站生效'}</span>
+                </button>
+              </div>
             </div>
           ) : tab === 'mailbox' ? (
             <div className="space-y-4">
@@ -399,18 +561,19 @@ function ToggleRow({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex items-center justify-between gap-4 p-4 rounded-xl ds-subcard cursor-pointer hover:border-indigo-400/40 transition-colors">
+    <div className="flex items-center justify-between gap-4 p-4 rounded-xl ds-subcard transition-colors">
       <div>
-        <div className="text-sm font-semibold text-slate-900 dark:text-white">{title}</div>
-        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{desc}</div>
+        <div className="text-sm font-semibold ds-text">{title}</div>
+        <div className="text-xs ds-text-muted mt-0.5">{desc}</div>
       </div>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0"
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={() => onChange(!checked)}
+        className="ds-switch shrink-0"
       />
-    </label>
+    </div>
   );
 }
 

@@ -1,10 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, getStoredApiKey, setStoredApiKey } from '../lib/api';
 import {
+  appearanceFromPublicSettings,
   applyAppearanceToDOM,
+  clearLocalAppearance,
   DEFAULT_APPEARANCE,
-  loadAppearance,
-  saveAppearance,
+  hasLocalAppearanceOverride,
+  loadLocalAppearance,
+  saveLocalAppearance,
   type AppearanceSettings,
 } from '../lib/appearance';
 import type { MeAccount, PublicSettings, ThemeMode } from '../types/api';
@@ -34,6 +37,7 @@ interface AuthContextValue {
   theme: ThemeMode;
   effectiveDark: boolean;
   appearance: AppearanceSettings;
+  defaultAppearance: AppearanceSettings;
   setTheme: (mode: ThemeMode) => void;
   updateAppearance: (patch: Partial<AppearanceSettings>) => void;
   resetAppearance: () => void;
@@ -50,8 +54,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [account, setAccount] = useState<MeAccount | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [publicSettings, setPublicSettings] = useState<PublicSettings>(DEFAULT_PUBLIC);
-  const [appearance, setAppearance] = useState<AppearanceSettings>(() => loadAppearance());
-  const [effectiveDark, setEffectiveDark] = useState<boolean>(() => applyAppearanceToDOM(loadAppearance()));
+  const [defaultAppearance, setDefaultAppearance] = useState<AppearanceSettings>(DEFAULT_APPEARANCE);
+  const [appearance, setAppearance] = useState<AppearanceSettings>(() => loadLocalAppearance(DEFAULT_APPEARANCE));
+  const [effectiveDark, setEffectiveDark] = useState<boolean>(() => applyAppearanceToDOM(loadLocalAppearance(DEFAULT_APPEARANCE)));
 
   useEffect(() => {
     setEffectiveDark(applyAppearanceToDOM(appearance));
@@ -68,16 +73,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const updateAppearance = useCallback((patch: Partial<AppearanceSettings>) => {
     setAppearance((prev) => {
       const next = { ...prev, ...patch };
-      saveAppearance(next);
+      saveLocalAppearance(next);
       return next;
     });
   }, []);
 
   const resetAppearance = useCallback(() => {
-    const next = { ...DEFAULT_APPEARANCE };
-    saveAppearance(next);
-    setAppearance(next);
-  }, []);
+    clearLocalAppearance();
+    setAppearance({ ...defaultAppearance });
+  }, [defaultAppearance]);
 
   const setTheme = useCallback(
     (mode: ThemeMode) => {
@@ -98,6 +102,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       };
       setPublicSettings(merged);
       document.title = `${merged.site_title} — 临时邮箱工作台`;
+
+      // 从服务端同步全站默认外观（若访客尚未在本地自定义，则直接应用全站默认外观与壁纸）
+      const srvAppearance = appearanceFromPublicSettings(merged);
+      setDefaultAppearance(srvAppearance);
+      if (!hasLocalAppearanceOverride()) {
+        setAppearance(srvAppearance);
+      }
     } catch {
       // 保持默认值
     }
@@ -122,7 +133,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let mounted = true;
     (async () => {
-      // 处理 OAuth 回调哈希中的一次性兑换码（不暴露永久 API Key）
       const hash = window.location.hash || '';
       const oauthMatch = hash.match(/oauth_code=([^&]+)/);
       if (oauthMatch?.[1]) {
@@ -171,6 +181,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         theme: appearance.mode,
         effectiveDark,
         appearance,
+        defaultAppearance,
         setTheme,
         updateAppearance,
         resetAppearance,
