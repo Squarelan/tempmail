@@ -18,7 +18,13 @@ func (s *Store) InsertEmail(ctx context.Context, mailboxID uuid.UUID, sender, su
 	code := TruncateRunes(ExtractVerificationCode(safeSubject, safeText, safeHTML), 16)
 
 	var e model.Email
-	err := s.pool.QueryRow(ctx,
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback(ctx)
+
+	err = tx.QueryRow(ctx,
 		`INSERT INTO emails (mailbox_id, sender, subject, body_text, body_html, raw_message, verification_code, size_bytes)
 		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 		 RETURNING id, mailbox_id, sender, subject, body_text, body_html, raw_message, verification_code, size_bytes, received_at`,
@@ -29,15 +35,21 @@ func (s *Store) InsertEmail(ctx context.Context, mailboxID uuid.UUID, sender, su
 	}
 
 	// 递增邮箱与全局累计收件计数（即使后续删除邮件也保留统计）
-	_, _ = s.pool.Exec(ctx, `UPDATE mailboxes SET received_email_count = received_email_count + 1 WHERE id = $1`, mailboxID)
-	_, _ = s.pool.Exec(ctx, `
+	if _, err = tx.Exec(ctx, `UPDATE mailboxes SET received_email_count = received_email_count + 1 WHERE id = $1`, mailboxID); err != nil {
+		return nil, err
+	}
+	if _, err = tx.Exec(ctx, `
 		INSERT INTO app_settings (key, value, updated_at)
 		VALUES ('total_emails_received', '1', NOW())
 		ON CONFLICT (key) DO UPDATE
 		  SET value = (COALESCE(NULLIF(app_settings.value, ''), '0')::BIGINT + 1)::TEXT,
 		      updated_at = NOW()
-	`)
-
+	`); err != nil {
+		return nil, err
+	}
+	if err = tx.Commit(ctx); err != nil {
+		return nil, err
+	}
 	return &e, nil
 }
 
@@ -86,16 +98,6 @@ func (s *Store) GetEmail(ctx context.Context, emailID uuid.UUID, mailboxID uuid.
 	if err != nil {
 		return nil, err
 	}
-
-	// 递增邮箱与全局累计收件计数（即使后续删除邮件也保留统计）
-	_, _ = s.pool.Exec(ctx, `UPDATE mailboxes SET received_email_count = received_email_count + 1 WHERE id = $1`, mailboxID)
-	_, _ = s.pool.Exec(ctx, `
-		INSERT INTO app_settings (key, value, updated_at)
-		VALUES ('total_emails_received', '1', NOW())
-		ON CONFLICT (key) DO UPDATE
-		  SET value = (COALESCE(NULLIF(app_settings.value, ''), '0')::BIGINT + 1)::TEXT,
-		      updated_at = NOW()
-	`)
 
 	return &e, nil
 }
